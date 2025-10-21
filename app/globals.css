@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #FF8C42; /* Main Mexican Orange */
+  --primary-hover: #FF7A2B;
+  --background: #FFFAF5;
+  --text: #2D3748;
+  --primary-dark: #E85826;
+  --secondary: #4CAF50;  /* Green for Mexican Flag */
+  --accent: #FFC107;    /* Mexican Gold */
+  --mexican-red: #CD1C24;
+  --mexican-green: #006847;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FFFAF5] text-[#2D3748] font-poppins;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-amatic font-bold;
+  }
+}
+
+@layer components {
+  .mexican-btn {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 
+           bg-primary text-white transform hover:scale-105 hover:bg-[#FF7A2B]
+           shadow-lg hover:shadow-xl active:scale-95;
+  }
+
+  .mexican-btn-outline {
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 
+           border-2 border-primary text-primary hover:bg-primary hover:text-white
+           transform hover:scale-105 active:scale-95;
+  }
+
+  .section-title {
+    @apply text-5xl md:text-6xl font-amatic text-primary text-center mb-8
+           font-bold relative after:content-[''] after:block after:w-24 
+           after:h-1 after:bg-primary after:mx-auto after:mt-4;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 transform hover:scale-105 
+           hover:shadow-xl rounded-xl overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-white rounded-full hover:bg-[#FF7A2B] transition-colors duration-300 font-medium;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-300 font-medium;
+  }
+}
+
+/* Mexican Pattern Background */
+.mexican-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B35' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Custom Styles */
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E31837' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.menu-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E31837' fill-opacity='0.05'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Custom Components */
+.card {
+  @apply bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-lobster text-primary;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Image Hover Effects */
+.img-hover {
+  @apply transition-all duration-300;
+}
+
+.img-hover:hover {
+  @apply transform scale-105;
+}
+
+/* Custom Cursor */
+* {
+  cursor: none;
+}
+
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.2s ease;
+}
+
+.custom-cursor.hover {
+  transform: scale(1.5);
+  background-color: var(--primary);
+  mix-blend-mode: difference;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Gradient Text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-dark to-primary;
+} 
